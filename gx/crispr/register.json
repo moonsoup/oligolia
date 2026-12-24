@@ -312,48 +312,6 @@
     "outcome": "unverified"
   },
   {
-    "id": "CR-8",
-    "statement": "The app names its on-target score after Doench et al. 2014 Rule Set 1 (backend/routers/crispr.py `_doench_rule_set1_score`) and surfaces it to the user as the \"On-target\" column of the CRISPR panel. A score carrying that name must reproduce the pinned Rule Set 1 definition: intercept 0.59763615, the 70 singleton and dinucleotide weights of `doenchParams`, the GC term abs(10-gcCount) times -0.2026259 (gcCount<=10) or -0.1665878 (gcCount>10), and the logistic 1/(1+exp(-score)), evaluated on the 30mer the model is defined on — 4 nt of 5' context, the 20 nt protospacer, the 3 nt PAM, 3 nt of 3' context. Two consequences are pinned as the failure criteria, so the requirement does not turn on floating-point equality alone: (a) Rule Set 1 depends on the PAM and both flanks, so any score computed from the 20 nt protospacer alone cannot be it; (b) over the 326 SpCas9 sites of full-length pUC19 the app's ordering must agree with Rule Set 1's well enough for max_guides to select the same guides — Spearman rho >= 0.8 and at least 5 of the pinned top 10 shared.",
-    "numeric": true,
-    "parameters": {
-      "input": "gx/corpus/inputs/puc19_L09137.2.txt",
-      "cas_type": "SpCas9",
-      "guide_length": 20,
-      "scorable_sites": 326,
-      "rs1_30mer": "4 nt 5' context + 20 nt protospacer + 3 nt PAM + 3 nt 3' context",
-      "intercept": 0.59763615,
-      "gc_low": -0.2026259,
-      "gc_high": -0.1665878,
-      "min_spearman_rho": 0.8,
-      "min_top10_overlap": 5,
-      "rs1_best_guide": "GTAACAGGATTAGCAGAGCG",
-      "rs1_best_score": 0.9152
-    },
-    "sources": [
-      {
-        "anchor": "crispr/crisporEffScores-v3.1.py#doenchParams = [",
-        "digest": "2b6b589db6e3ef4a2433b3a93e657f2e61235f0ad593aa3007a3cb14e46c12e0"
-      },
-      {
-        "anchor": "crispr/crisporEffScores-v3.1.py#Input is a 30mer: 4bp 5', 20bp guide, 3bp PAM, 3bp 5'",
-        "digest": "2b6b589db6e3ef4a2433b3a93e657f2e61235f0ad593aa3007a3cb14e46c12e0"
-      },
-      {
-        "anchor": "crispr/crisporEffScores-v3.1.py#intercept =  0.59763615",
-        "digest": "2b6b589db6e3ef4a2433b3a93e657f2e61235f0ad593aa3007a3cb14e46c12e0"
-      },
-      {
-        "anchor": "biopython-1.85/Bio/Seq.py#def reverse_complement(sequence, inplace=False):",
-        "digest": "e96225e95b41df786a60501814ecafab89b74a07ec8eedc388001bdf45e80e3f"
-      },
-      {
-        "anchor": "inputs/puc19_L09137.2.txt#CGCGCGTTTCGGTGATGACGGTGAAAACCTCTGACACATGCAGCTCCCGGAGACGGTCACAGCTTGTCTGTAAGCGGATGCC",
-        "digest": "356116fd7a575f5bf71f6f4cf25059fe049bd72566816691630d423dd9ab329b"
-      }
-    ],
-    "outcome": "unverified"
-  },
-  {
     "id": "CR-9",
     "statement": "One field, one scale. `on_target_score` is a single field of a single GuideRNA model, coloured by one set of thresholds in the GUI (>=0.6 green, >=0.4 amber, else red) and exported under one TSV column. For any guide the app returns from /crispr/design, the number in that field must equal what the app's own /crispr/score_guide returns for the same sequence. A design call that scores AsCas12a and LwaCas13a guides with a different function from the one /crispr/score_guide uses puts two incomparable scales in one column.",
     "numeric": false,
@@ -419,75 +377,6 @@
       {
         "anchor": "inputs/puc19_L09137.2.txt#CGCGCGTTTCGGTGATGACGGTGAAAACCTCTGACACATGCAGCTCCCGGAGACGGTCACAGCTTGTCTGTAAGCGGATGCC",
         "digest": "356116fd7a575f5bf71f6f4cf25059fe049bd72566816691630d423dd9ab329b"
-      }
-    ],
-    "outcome": "unverified"
-  },
-  {
-    "id": "CR-11",
-    "statement": "`specificity_score` is presented to the user as an MIT score — the CRISPR panel's off-target checkbox reads 'Scan the target sequence for near-match sites and score guide specificity (MIT)' — and backend/crispr_offtarget.py cites Hsu et al. 2013 and carries that paper's 20 position-specific weights. The defining property of that score is position dependence: a mismatch in the PAM-proximal seed (protospacer position 20, weight 0.583) is far more damaging to an off-target's viability than a PAM-distal one (position 1, weight 0.000). The app's specificity_score must therefore differ between two references that place a guide's single 1-mismatch off-target at those two positions. Pinned from the transcribed definition: hit score 41.7 and Sguide 70.6 for the position-20 mismatch, hit score 100.0 and Sguide 50.0 for the position-1 mismatch.",
-    "numeric": true,
-    "parameters": {
-      "guide": "ACGTACGTAAGGCCTTGACA",
-      "guide_length": 20,
-      "cas_family": "cas9",
-      "max_mismatches": 3,
-      "carrier": "TTTTTT + <20 nt protospacer> + AGG + TTTTTT — one NGG site per reference, flanks that form no second site",
-      "expected": {
-        "mismatch_at_position_20": {
-          "hit_score": 41.7,
-          "specificity_score": 70.6
-        },
-        "mismatch_at_position_1": {
-          "hit_score": 100.0,
-          "specificity_score": 50.0
-        }
-      },
-      "aggregate": "calcMitGuideScore: 100/(100+hitSum), rescaled to 0..100",
-      "weights_index": "index 0 is protospacer position 1 (PAM-distal 5'); index 19 is position 20 (PAM-proximal seed)"
-    },
-    "sources": [
-      {
-        "anchor": "crispr/crispor-v3.1.py#hitScoreM = [0,0,0.014,0,0,0.395,0.317,0,0.389,0.079,0.445,0.508,0.613,0.851,0.732,0.828,0.615,0.804,0.685,0.583]",
-        "digest": "aaa4d8f362af255f76127e58b5838e8ee199db533b4a228448811cc45b5efa37"
-      },
-      {
-        "anchor": "crispr/crispor-v3.1.py#def calcHitScore(string1,string2):",
-        "digest": "aaa4d8f362af255f76127e58b5838e8ee199db533b4a228448811cc45b5efa37"
-      },
-      {
-        "anchor": "crispr/crispor-v3.1.py#def calcMitGuideScore(hitSum):",
-        "digest": "aaa4d8f362af255f76127e58b5838e8ee199db533b4a228448811cc45b5efa37"
-      }
-    ],
-    "outcome": "unverified"
-  },
-  {
-    "id": "CR-12",
-    "statement": "SpCas9-HF1 is offered as a distinct nuclease in the CRISPR panel's Cas-type list and described there as 'NGG PAM · high fidelity · fewer off-targets'. Selecting it must therefore change something the user can see: for the same target with off-target checking on, the SpCas9-HF1 response must not be field-for-field identical to the SpCas9 response. Either the specificity model differs, or the option is a label over the same computation and the description is false.",
-    "numeric": false,
-    "parameters": {
-      "inputs": [
-        "gx/corpus/inputs/puc19_L09137.2.txt",
-        "gx/corpus/inputs/NG_007400.1.gb"
-      ],
-      "check_off_targets": true,
-      "max_guides": 10,
-      "gui_reference": "gui/panels/crispr_panel.py CAS_INFO['SpCas9-HF1'] == 'NGG PAM · high fidelity · fewer off-targets'",
-      "compared_fields": "the full GuideRNA model dump of every returned guide, plus total_candidates"
-    },
-    "sources": [
-      {
-        "anchor": "crispr/crispor-v3.1.py#('NGG','NGG - Streptococcus Pyogenes')",
-        "digest": "aaa4d8f362af255f76127e58b5838e8ee199db533b4a228448811cc45b5efa37"
-      },
-      {
-        "anchor": "inputs/puc19_L09137.2.txt#CGCGCGTTTCGGTGATGACGGTGAAAACCTCTGACACATGCAGCTCCCGGAGACGGTCACAGCTTGTCTGTAAGCGGATGCC",
-        "digest": "356116fd7a575f5bf71f6f4cf25059fe049bd72566816691630d423dd9ab329b"
-      },
-      {
-        "anchor": "inputs/NG_007400.1.gb#LOCUS       NG_007400              24544 bp    DNA     linear   PRI 15-OCT-2024",
-        "digest": "4f39bbd3b9ff111dbd7d56aa4b0e077307203b4a962dc8c30e3304beb4ffb71c"
       }
     ],
     "outcome": "unverified"

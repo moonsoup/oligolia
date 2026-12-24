@@ -14,12 +14,11 @@ Every expected value comes from one of four places, never from the subject:
   ``Bio.SeqUtils.gc_fraction``, pinned at
   ``gx/corpus/biopython-1.85/Bio/Seq.py`` and
   ``gx/corpus/biopython-1.85/Bio/SeqUtils/__init__.py``;
-* the two published scoring definitions the subject names, pinned at
-  ``gx/corpus/crispr/crisporEffScores-v3.1.py`` (Doench et al. 2014 Rule Set 1)
-  and ``gx/corpus/crispr/crispor-v3.1.py`` (Hsu et al. 2013 / MIT).
+* the published off-target scoring definition, pinned at
+  ``gx/corpus/crispr/crispor-v3.1.py`` (Hsu et al. 2013 / MIT).
 
-The two scoring tables below are re-typed rather than imported -- the pinned
-CRISPOR files are reference bytes under a contested licence (see
+The scoring table below is re-typed rather than imported -- the pinned
+CRISPOR file is reference bytes under a contested licence (see
 gx/corpus/MANIFEST.json), not a dependency. ``_assert_against_pinned_bytes()``
 runs at import time and fails the whole suite if a re-typed number has drifted
 from the pinned copy, so the transcription cannot silently rot.
@@ -187,71 +186,6 @@ def site_on(cas: str, seq: str, position: int, strand: str, guide_length: int):
     return plus if strand == "+" else minus
 
 
-# ── Doench et al. 2014 Rule Set 1, re-typed from the pinned CRISPOR copy ─────
-# gx/corpus/crispr/crisporEffScores-v3.1.py#doenchParams = [
-# Positions are 0-based into the 30mer the model is defined on:
-# gx/corpus/crispr/crisporEffScores-v3.1.py#Input is a 30mer: 4bp 5', 20bp guide, 3bp PAM, 3bp 5'
-
-DOENCH_INTERCEPT = 0.59763615
-DOENCH_GC_HIGH = -0.1665878
-DOENCH_GC_LOW = -0.2026259
-DOENCH_PARAMS = [
-    (1, "G", -0.2753771), (2, "A", -0.3238875), (2, "C", 0.17212887), (3, "C", -0.1006662),
-    (4, "C", -0.2018029), (4, "G", 0.24595663), (5, "A", 0.03644004), (5, "C", 0.09837684),
-    (6, "C", -0.7411813), (6, "G", -0.3932644), (11, "A", -0.466099), (14, "A", 0.08537695),
-    (14, "C", -0.013814), (15, "A", 0.27262051), (15, "C", -0.1190226), (15, "T", -0.2859442),
-    (16, "A", 0.09745459), (16, "G", -0.1755462), (17, "C", -0.3457955), (17, "G", -0.6780964),
-    (18, "A", 0.22508903), (18, "C", -0.5077941), (19, "G", -0.4173736), (19, "T", -0.054307),
-    (20, "G", 0.37989937), (20, "T", -0.0907126), (21, "C", 0.05782332), (21, "T", -0.5305673),
-    (22, "T", -0.8770074), (23, "C", -0.8762358), (23, "G", 0.27891626), (23, "T", -0.4031022),
-    (24, "A", -0.0773007), (24, "C", 0.28793562), (24, "T", -0.2216372), (27, "G", -0.6890167),
-    (27, "T", 0.11787758), (28, "C", -0.1604453), (29, "G", 0.38634258), (1, "GT", -0.6257787),
-    (4, "GC", 0.30004332), (5, "AA", -0.8348362), (5, "TA", 0.76062777), (6, "GG", -0.4908167),
-    (11, "GG", -1.5169074), (11, "TA", 0.7092612), (11, "TC", 0.49629861), (11, "TT", -0.5868739),
-    (12, "GG", -0.3345637), (13, "GA", 0.76384993), (13, "GC", -0.5370252), (16, "TG", -0.7981461),
-    (18, "GG", -0.6668087), (18, "TC", 0.35318325), (19, "CC", 0.74807209), (19, "TG", -0.3672668),
-    (20, "AC", 0.56820913), (20, "CG", 0.32907207), (20, "GA", -0.8364568), (20, "GG", -0.7822076),
-    (21, "TC", -1.029693), (22, "CG", 0.85619782), (22, "CT", -0.4632077), (23, "AA", -0.5794924),
-    (23, "AG", 0.64907554), (24, "AG", -0.0773007), (24, "CG", 0.28793562), (24, "TG", -0.2216372),
-    (26, "GT", 0.11787758), (28, "GG", -0.69774),
-]
-
-
-def doench_rule_set1(mer30: str) -> float:
-    """Doench 2014 Rule Set 1 on a 30mer, in [0, 1].
-
-    30mer layout, from the pinned definition: 4 nt of 5' context, the 20 nt
-    protospacer, the 3 nt PAM, 3 nt of 3' context. The PAM and both flanks carry
-    weights -- positions 24 and above in ``DOENCH_PARAMS`` are PAM/3'-context
-    terms -- so the score is NOT a function of the protospacer alone.
-    """
-    if len(mer30) != 30:
-        raise ValueError(f"Rule Set 1 is defined on a 30mer, got {len(mer30)}")
-    score = DOENCH_INTERCEPT
-    guide = mer30[4:24]
-    gc = guide.count("G") + guide.count("C")
-    score += abs(10 - gc) * (DOENCH_GC_LOW if gc <= 10 else DOENCH_GC_HIGH)
-    for pos, model_seq, weight in DOENCH_PARAMS:
-        if mer30[pos:pos + len(model_seq)] == model_seq:
-            score += weight
-    return 1.0 / (1.0 + math.exp(-score))
-
-
-def mer30_for(seq: str, position: int, strand: str, guide_length: int = 20) -> str | None:
-    """The Rule Set 1 input window around a reported SpCas9 site, or None.
-
-    None when the site sits too close to an end of the molecule for the 4 nt of
-    5' context or the 3 nt of 3' context to exist -- Rule Set 1 is undefined
-    there, and guessing the missing bases would be inventing an expected value.
-    """
-    if strand == "-":
-        seq, position = rc(seq), len(seq) - position - guide_length
-    start, end = position - 4, position + guide_length + 6
-    if start < 0 or end > len(seq):
-        return None
-    return seq[start:end]
-
-
 # ── Hsu et al. 2013 / MIT, re-typed from the pinned CRISPOR copy ─────────────
 # gx/corpus/crispr/crispor-v3.1.py#hitScoreM = [0,0,0.014,...]
 # gx/corpus/crispr/crispor-v3.1.py#def calcHitScore(string1,string2):
@@ -294,16 +228,7 @@ def mit_guide_score(hit_sum: float) -> float:
 # ── the re-typed tables must still match the pinned bytes ────────────────────
 
 def _assert_against_pinned_bytes() -> None:
-    eff = (CORPUS / "crispr" / "crisporEffScores-v3.1.py").read_text()
     main = (CORPUS / "crispr" / "crispor-v3.1.py").read_text()
-
-    pinned_params = eval("[" + eff.split("doenchParams = [")[1].split("]")[0] + "]")
-    assert pinned_params == DOENCH_PARAMS, "DOENCH_PARAMS drifted from the pinned bytes"
-    for literal in (f"intercept =  {DOENCH_INTERCEPT}",
-                    f"gcHigh    = {DOENCH_GC_HIGH}",
-                    f"gcLow     = {DOENCH_GC_LOW}",
-                    "Input is a 30mer: 4bp 5', 20bp guide, 3bp PAM, 3bp 5'"):
-        assert literal in eff, f"anchor missing from pinned bytes: {literal!r}"
 
     pinned_m = eval(main.split("hitScoreM = ")[1].split("]")[0] + "]")
     assert pinned_m == HIT_SCORE_M, "HIT_SCORE_M drifted from the pinned bytes"

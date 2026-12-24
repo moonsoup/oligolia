@@ -77,10 +77,6 @@
       "digest": "aaa4d8f362af255f76127e58b5838e8ee199db533b4a228448811cc45b5efa37"
     },
     {
-      "file": "gx/corpus/crispr/crisporEffScores-v3.1.py",
-      "digest": "2b6b589db6e3ef4a2433b3a93e657f2e61235f0ad593aa3007a3cb14e46c12e0"
-    },
-    {
       "file": "gx/corpus/inputs/AF071878.1.embl",
       "digest": "f5ac73da443961c295cccb3a4575b60dfb1188679e6598ad5ab44538f30a8c2c"
     },

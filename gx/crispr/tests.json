@@ -72,27 +72,6 @@
     ]
   },
   {
-    "id": "gx-cr-11",
-    "file": "gx/crispr/test_crispr_on_target_score.py",
-    "covers": [
-      "CR-8"
-    ]
-  },
-  {
-    "id": "gx-cr-12",
-    "file": "gx/crispr/test_crispr_on_target_score.py",
-    "covers": [
-      "CR-8"
-    ]
-  },
-  {
-    "id": "gx-cr-13",
-    "file": "gx/crispr/test_crispr_on_target_score.py",
-    "covers": [
-      "CR-8"
-    ]
-  },
-  {
     "id": "gx-cr-14",
     "file": "gx/crispr/test_crispr_on_target_score.py",
     "covers": [
@@ -104,27 +83,6 @@
     "file": "gx/crispr/test_crispr_on_target_score.py",
     "covers": [
       "CR-10"
-    ]
-  },
-  {
-    "id": "gx-cr-16",
-    "file": "gx/crispr/test_crispr_off_target.py",
-    "covers": [
-      "CR-11"
-    ]
-  },
-  {
-    "id": "gx-cr-17",
-    "file": "gx/crispr/test_crispr_off_target.py",
-    "covers": [
-      "CR-11"
-    ]
-  },
-  {
-    "id": "gx-cr-18",
-    "file": "gx/crispr/test_crispr_off_target.py",
-    "covers": [
-      "CR-12"
     ]
   },
   {

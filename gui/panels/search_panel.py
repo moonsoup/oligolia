@@ -1,4 +1,4 @@
-"""Database search panel — searches NCBI, Ensembl, UniProt, KEGG simultaneously."""
+"""Database search panel — searches NCBI, Ensembl, UniProt and KEGG."""
 
 from __future__ import annotations
 import sys
