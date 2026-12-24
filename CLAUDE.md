@@ -1,6 +1,6 @@
 # Oligolia — CLAUDE.md
 
-**Tagline:** Gene editing for everyone — free, offline, desktop.
+**Tagline:** Gene editing for everyone — free, desktop.
 **Repo:** https://github.com/moonsoup/oligolia (public)
 
 ## What This Is
@@ -43,7 +43,7 @@ make venv                 # create backend/.venv (make check does this for you)
 
 `make check` is the gate: `.github/workflows/ci.yml` runs the same three steps on every
 push and PR, and `release.yml` will not build anything until it passes (#70). Current
-state: **427 backend (3 skipped) + 88 GUI, ruff clean**.
+state: **ruff clean**.
 
 For GUI changes, verify by driving the real widget headlessly rather than asserting on
 internals only: `QT_QPA_PLATFORM=offscreen`, build the widget in a `QApplication`, drive

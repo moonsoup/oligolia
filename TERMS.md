@@ -76,10 +76,7 @@ not an AI's.
 
 ## Privacy
 
-Oligolia is designed to run offline and does not collect telemetry. It
-transmits data only when you take an explicit action that does so (e.g.
-searching a public database, or exporting/uploading a synthesis order
-yourself).
+Oligolia does not collect telemetry.
 
 ---
 

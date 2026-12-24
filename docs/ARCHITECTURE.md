@@ -1,6 +1,6 @@
 # Oligolia — Architecture
 
-A free, offline desktop bioinformatics app. One Python process: a PyQt6 GUI that
+A free desktop bioinformatics app. One Python process: a PyQt6 GUI that
 imports FastAPI router functions and calls them **in-process**.
 
 > Rewritten 2026-09-18. The previous version described a Tauri + React + Vite app
@@ -50,7 +50,7 @@ oligolia/
 │   ├── models/          Pydantic request/response models
 │   ├── formats/         FASTA, FASTQ, GenBank, EMBL, VCF, GFF3, SnapGene, vendor export
 │   ├── workflow/         the step engine behind the Workflow tab
-│   └── tests/           427 tests (3 skipped without an external aligner)
+│   └── tests/           tests
 ├── structure_viewer/    OPTIONAL separate app — 3D viewer, its own release cadence
 ├── frontend/            DEAD. See frontend/DEPRECATED.md
 ├── .claude/qa/          QA pipeline: scout → runner → analyst → reporter
@@ -87,8 +87,7 @@ user-visible because an endpoint exists.
 The bioinformatics is local: alignment, CRISPR design, primer design, restriction
 mapping, format conversion, ORFs, repeats, protein properties. The network is
 used only for database search, variant annotation, structure lookup and the
-update check — and 5 of the 12 databases declared in `Database` are actually wired
-into `/databases/search`.
+update check.
 
 Multiple sequence alignment needs an external aligner (MUSCLE or ClustalW) on
 PATH. Neither is bundled, so MSA returns a 503 that says so rather than an

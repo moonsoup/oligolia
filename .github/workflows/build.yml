@@ -150,11 +150,11 @@ jobs:
 
             ### Fresh install
 
-            | Platform | File | Size | Instructions |
-            |----------|------|------|--------------|
-            | **macOS** | `Oligolia-*-mac.dmg` | ~260 MB | Open DMG → drag to Applications → launch from Launchpad |
-            | **Windows** | `Oligolia-*-Setup.exe` | ~260 MB | Run installer → finish → launch from Start Menu or desktop |
-            | **Linux** | `Oligolia-*.AppImage` | ~260 MB | `chmod +x` → double-click |
+            | Platform | File | Instructions |
+            |----------|------|--------------|
+            | **macOS** | `Oligolia-*-mac.dmg` | Open DMG → drag to Applications → launch from Launchpad |
+            | **Windows** | `Oligolia-*-Setup.exe` | Run installer → finish → launch from Start Menu or desktop |
+            | **Linux** | `Oligolia-*.AppImage` | `chmod +x` → double-click |
 
             ### Features
             - Sequence editing (insert/delete/replace/translate/CRISPR)

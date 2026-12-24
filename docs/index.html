@@ -31,8 +31,8 @@
     <div class="badge">Open Source · Free Forever</div>
     <h1>Gene editing for everyone</h1>
     <p class="hero-sub">
-      Search NCBI, Ensembl, UniProt and 6 other databases. Design CRISPR guides.
-      Align sequences. Annotate variants. All offline, all on your desktop.
+      Search NCBI, Ensembl, UniProt and KEGG. Design CRISPR guides.
+      Align sequences. Annotate variants. All on your desktop.
     </p>
     <div class="hero-btns">
       <a href="#download" class="btn-primary">Download Free</a>
@@ -53,11 +53,6 @@
         </div>
         <div class="ui-main">
           <div class="ui-seq">ATGGTGCACCTGACT<span class="hl-g">G</span>A<span class="hl-g">GG</span>A<span class="hl-r">T</span><span class="hl-g">G</span>A<span class="hl-a">A</span>A<span class="hl-g">G</span><span class="hl-r">T</span><span class="hl-c">C</span><span class="hl-r">T</span><span class="hl-g">G</span><span class="hl-c">CC</span><span class="hl-g">G</span><span class="hl-r">T</span><span class="hl-r">T</span><span class="hl-a">A</span><span class="hl-c">C</span><span class="hl-r">T</span><span class="hl-g">G</span><span class="hl-c">CC</span><span class="hl-c">C</span><span class="hl-r">T</span><span class="hl-g">G</span><span class="hl-r">T</span><span class="hl-g">GGG</span><span class="hl-g">G</span><span class="hl-c">C</span><span class="hl-a">A</span><span class="hl-a">A</span><span class="hl-g">G</span><span class="hl-g">G</span><span class="hl-r">T</span><span class="hl-g">G</span><span class="hl-a">A</span><span class="hl-a">A</span><span class="hl-c">C</span></div>
-          <div class="ui-info"><span class="tag dna">DNA</span> HBB · 69 bp · GC: 57.1%</div>
-          <div class="ui-crispr">
-            <div class="guide">CAACCTCAGGCGGCTCATAG <span class="pam">NGG</span> <span class="score">Score 0.74 ▓▓▓▓▓▓▓░</span></div>
-            <div class="guide">CCAACCTCAGGCGGCTCATA <span class="pam">NGG</span> <span class="score">Score 0.71 ▓▓▓▓▓▓▓░</span></div>
-          </div>
         </div>
       </div>
     </div>
@@ -67,9 +62,7 @@
 <!-- ── Stats ─────────────────────────────────────────────────────────────── -->
 <section class="stats">
   <div class="stats-inner">
-    <div class="stat"><span>8</span><label>Database integrations</label></div>
     <div class="stat"><span>7+</span><label>File formats</label></div>
-    <div class="stat"><span>70</span><label>Tests passing</label></div>
     <div class="stat"><span>0</span><label>Python install needed</label></div>
   </div>
 </section>
@@ -82,12 +75,12 @@
       <div class="feature-card">
         <div class="feat-icon">🔍</div>
         <h3>Multi-DB Search</h3>
-        <p>Search NCBI Gene, Ensembl, UniProt, KEGG, Reactome, gnomAD, STRING, and PDB simultaneously. Load sequences directly into the editor.</p>
+        <p>Search NCBI Gene, Ensembl, UniProt, and KEGG. Load sequences directly into the editor.</p>
       </div>
       <div class="feature-card">
         <div class="feat-icon">✂️</div>
         <h3>CRISPR Design</h3>
-        <p>Design guide RNAs for SpCas9, Cas9-HF, AsCas12a, and LwaCas13a. Doench on-target scoring, PAM detection on both strands.</p>
+        <p>Design guide RNAs for SpCas9, SpCas9-HF1, AsCas12a, and LwaCas13a. PAM detection on both strands.</p>
       </div>
       <div class="feature-card">
         <div class="feat-icon">✏️</div>
@@ -102,17 +95,17 @@
       <div class="feature-card">
         <div class="feat-icon">🔬</div>
         <h3>Variant Analysis</h3>
-        <p>VCF viewer with ClinVar and gnomAD annotation. Filter by gene, chromosome, or allele. Pathogenicity color-coding.</p>
+        <p>VCF viewer with ClinVar and gnomAD annotation. Filter by gene, chromosome, or allele.</p>
       </div>
       <div class="feature-card">
         <div class="feat-icon">🧪</div>
         <h3>Protein Analysis</h3>
-        <p>Molecular weight, isoelectric point, extinction coefficient, GRAVY, instability index, signal peptide prediction, ORF finder.</p>
+        <p>Molecular weight, isoelectric point, extinction coefficient, GRAVY, instability index, ORF finder.</p>
       </div>
       <div class="feature-card">
         <div class="feat-icon">🔩</div>
         <h3>Primer Design</h3>
-        <p>PCR primer pairs with Tm, GC content, and product size constraints. Restriction enzyme site mapping for 20 enzymes.</p>
+        <p>PCR primer pairs with Tm, GC content, and product size constraints. Restriction enzyme site mapping for 24 enzymes.</p>
       </div>
       <div class="feature-card">
         <div class="feat-icon">🗺️</div>
@@ -150,7 +143,7 @@
       <div class="dl-card">
         <div class="platform-icon">🍎</div>
         <h3>macOS</h3>
-        <p>macOS 12+ · Apple Silicon &amp; Intel</p>
+        <p>macOS 12+ · Apple Silicon (arm64)</p>
         <a href="https://github.com/moonsoup/oligolia/releases/latest/download/Oligolia-mac.dmg" class="btn-dl">Download .dmg</a>
         <small>Open DMG → drag to Applications</small>
       </div>
@@ -169,7 +162,7 @@
         <small>chmod +x → double-click &nbsp;·&nbsp; <a href="https://github.com/moonsoup/oligolia/archive/refs/heads/main.zip" target="_blank">Download source</a></small>
       </div>
     </div>
-    <p class="update-note">⚡ Already installed? Use <strong>Help → Check for Updates</strong> — patches are ~11 MB, not 260 MB.</p>
+    <p class="update-note">⚡ Already installed? Use <strong>Help → Check for Updates</strong> — patches are ~11 MB.</p>
   </div>
 </section>
 

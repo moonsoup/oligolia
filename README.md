@@ -4,11 +4,10 @@
 
 **Gene editing for everyone**
 
-Search NCBI, Ensembl, UniProt and 6 other databases. Design CRISPR guides.  
-Align sequences. Annotate variants. All offline, all on your desktop.
+Search NCBI, Ensembl, UniProt and KEGG. Design CRISPR guides.  
+Align sequences. Annotate variants. All on your desktop.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-70%20passing-brightgreen)](#)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue)](#download)
 [![Release](https://img.shields.io/github/v/release/moonsoup/oligolia)](https://github.com/moonsoup/oligolia/releases/latest)
 
@@ -22,12 +21,12 @@ Align sequences. Annotate variants. All offline, all on your desktop.
 
 | | Feature | Description |
 |---|---|---|
-| 🔍 | **Multi-DB Search** | Search NCBI Gene, Ensembl, UniProt, KEGG, Reactome, gnomAD, STRING, and PDB simultaneously. Load sequences directly into the editor. |
-| ✂️ | **CRISPR Design** | Design guide RNAs for SpCas9, Cas9-HF, AsCas12a, and LwaCas13a. Doench on-target scoring, PAM detection on both strands. |
+| 🔍 | **Multi-DB Search** | Search NCBI Gene, Ensembl, UniProt, and KEGG. Load sequences directly into the editor. |
+| ✂️ | **CRISPR Design** | Design guide RNAs for SpCas9, SpCas9-HF1, AsCas12a, and LwaCas13a. PAM detection on both strands. |
 | ✏️ | **Sequence Editor** | Insert, delete, replace, reverse complement, translate, transcribe. IUPAC-aware motif search. Color-coded by nucleotide or amino acid property. |
 | ↔ | **Alignment** | Needleman-Wunsch and Smith-Waterman pairwise alignment. Multiple sequence alignment via MUSCLE with identity matrix. |
-| 🔬 | **Variant Analysis** | VCF viewer with ClinVar and gnomAD annotation. Filter by gene, chromosome, or allele. Pathogenicity color-coding. |
-| 🧪 | **Protein Analysis** | Molecular weight, isoelectric point, extinction coefficient, GRAVY, instability index, signal peptide prediction, ORF finder. |
+| 🔬 | **Variant Analysis** | VCF viewer with ClinVar and gnomAD annotation. Filter by gene, chromosome, or allele. |
+| 🧪 | **Protein Analysis** | Molecular weight, isoelectric point, extinction coefficient, GRAVY, instability index, ORF finder. |
 | 🔩 | **Primer Design** | PCR primer pairs with Tm, GC content, and product size constraints. Restriction enzyme site mapping for 24 enzymes, with cut geometry from Biopython's `Bio.Restriction`. |
 | 🗺️ | **Pathway Analysis** | Reactome pathway enrichment, KEGG pathway viewer, STRING protein interaction networks. |
 
@@ -43,7 +42,7 @@ Free and open source. No Python installation required.
 | 🪟 **Windows** | Windows 10/11 · 64-bit | [Download Installer](https://github.com/moonsoup/oligolia/releases/latest/download/Oligolia-Setup.exe) · [Source zip](https://github.com/moonsoup/oligolia/archive/refs/heads/main.zip) |
 | 🐧 **Linux** | Ubuntu 20.04+ · x86_64 | [Download AppImage](https://github.com/moonsoup/oligolia/releases/latest/download/Oligolia-x86_64.AppImage) · [Source zip](https://github.com/moonsoup/oligolia/archive/refs/heads/main.zip) |
 
-> ⚡ **Already installed?** Use **Help → Check for Updates** — patches are ~11 MB, not 260 MB.
+> ⚡ **Already installed?** Use **Help → Check for Updates** — patches are ~11 MB.
 
 ---
 

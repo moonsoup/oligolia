@@ -14,7 +14,7 @@ body:
         built or changed.** Filing this issue starts that review — it does not
         automatically adapt the app. We may follow up with questions before any
         implementation work begins, and some requests may not be a fit for a
-        free, offline, single-user desktop tool.
+        free, single-user desktop tool.
 
   - type: input
     id: org
