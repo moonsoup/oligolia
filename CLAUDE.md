@@ -1,6 +1,6 @@
 # Oligolia — CLAUDE.md
 
-**Tagline:** Gene editing for everyone — free, desktop.
+**Tagline:** A sequence editor and design toolkit for the lab bench — free, desktop.
 **Repo:** https://github.com/moonsoup/oligolia (public)
 
 ## What This Is

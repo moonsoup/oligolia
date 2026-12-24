@@ -72,8 +72,8 @@ class CRISPRPanel(QWidget):
 
         self._check_off = QCheckBox("Check off-targets")
         self._check_off.setToolTip(
-            "Scan the target sequence for near-match sites and score guide "
-            "specificity (MIT). Not available for LwaCas13a (RNA target)."
+            "Scan for near-match sites within the pasted target and score guide "
+            "specificity (MIT) within it. Not available for LwaCas13a (RNA target)."
         )
         opt_layout.addWidget(self._check_off)
 
@@ -111,7 +111,7 @@ class CRISPRPanel(QWidget):
         self._table.setColumnCount(9)
         self._table.setHorizontalHeaderLabels(
             ["#", "Guide Sequence (5'→3')", "PAM", "Position", "Strand", "GC%",
-             "On-target", "Off-targets", "Specificity"]
+             "On-target", "Off-targets in target", "Specificity in target"]
         )
         # Every column was a flat 100 px, so "ON-TARGET SCORE" rendered as
         # "N-TARGET SCOR" — one of the two numbers a guide is picked on (#78.3).

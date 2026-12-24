@@ -673,7 +673,11 @@ class SequencePanel(QWidget):
         btn_export_synth = QPushButton("Export…")
         btn_export_synth.clicked.connect(self._export_synthesis)
         synth_layout.addWidget(btn_export_synth)
-        right_layout.addWidget(synth_grp)
+        # Not shown: nothing on this tab offers a feature that is not available. The widgets stay built so the
+        # export code below is untouched and can be put back in one line when it is.
+        synth_grp.setParent(None)
+        synth_grp.hide()
+        self._synth_grp = synth_grp
 
         right_layout.addWidget(self._result_display)
 

@@ -51,7 +51,7 @@ body:
         - label: Restriction Digest
         - label: MSA (multiple sequence alignment)
         - label: Export (FASTA/TSV/BED)
-        - label: Order (offline vendor-format file generation — see #10)
+        - label: Order (vendor-format file generation — see #10)
         - label: None of these — I need a new step type (describe below)
 
   - type: textarea

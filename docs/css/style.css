@@ -226,13 +226,12 @@ nav ul li a.active { color: var(--blue); }
 /* ── Feature grid ─────────────────────────────────────────────────────────── */
 .features { background: var(--bg2); }
 .feature-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  display: flex; flex-wrap: wrap; justify-content: center;
   gap: 20px;
 }
 .feature-card {
   background: var(--bg3); border: 1px solid var(--border);
-  border-radius: 10px; padding: 24px;
+  border-radius: 10px; padding: 24px; flex: 1 1 260px; max-width: 100%; min-width: 0;
   transition: border-color .2s, transform .2s;
 }
 .feature-card:hover { border-color: var(--green-d); transform: translateY(-2px); }

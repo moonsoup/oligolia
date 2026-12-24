@@ -2,7 +2,7 @@
 
 # 🧬 Oligolia
 
-**Gene editing for everyone**
+**A sequence editor and design toolkit for the lab bench**
 
 Search NCBI, Ensembl, UniProt and KEGG. Design CRISPR guides.  
 Align sequences. Annotate variants. All on your desktop.

@@ -110,3 +110,15 @@ def test_cas12a_from_the_panels_request_gets_23nt_guides(app: QApplication) -> N
     )
     for g in design_guides(req).guides:
         assert len(g.sequence) == 23, g.sequence
+
+
+def test_the_off_target_option_and_column_say_what_was_checked(app: QApplication) -> None:
+    """The panel scans the pasted target only. Its option and column must say that, so a figure of 100 is read as
+    'no near match inside this target' and nothing wider."""
+    panel = CRISPRPanel()
+    tip = panel._check_off.toolTip()
+    assert "within the pasted target" in tip
+    assert "genome" not in tip.lower()
+    headers = [panel._table.horizontalHeaderItem(i).text() for i in range(panel._table.columnCount())]
+    assert headers[-1] == "Specificity in target"
+    assert headers[-2] == "Off-targets in target"
