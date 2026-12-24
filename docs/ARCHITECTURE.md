@@ -77,18 +77,14 @@ the existing panels use.
 
 ## What is GUI-reachable
 
-Not everything in `backend/` has a tab. ClinVar/gnomAD variant annotation, the
+Not everything in `backend/` has a tab. The
 protein property calculator and the ORF finder are backend-only today, and
 Synthesis Export is present but gated. Worth knowing before assuming a feature is
 user-visible because an endpoint exists.
 
-## Offline vs network
+## Local and network
 
 The bioinformatics is local: alignment, CRISPR design, primer design, restriction
 mapping, format conversion, ORFs, repeats, protein properties. The network is
-used only for database search, variant annotation, structure lookup and the
+used only for database search, structure lookup and the
 update check.
-
-Multiple sequence alignment needs an external aligner (MUSCLE or ClustalW) on
-PATH. Neither is bundled, so MSA returns a 503 that says so rather than an
-approximation — see #76 for the replacement.

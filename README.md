@@ -24,11 +24,10 @@ Align sequences. Annotate variants. All on your desktop.
 | 🔍 | **Multi-DB Search** | Search NCBI Gene, Ensembl, UniProt, and KEGG. Load sequences directly into the editor. |
 | ✂️ | **CRISPR Design** | Design guide RNAs for SpCas9, SpCas9-HF1, AsCas12a, and LwaCas13a. PAM detection on both strands. |
 | ✏️ | **Sequence Editor** | Insert, delete, replace, reverse complement, translate, transcribe. IUPAC-aware motif search. Color-coded by nucleotide or amino acid property. |
-| ↔ | **Alignment** | Needleman-Wunsch and Smith-Waterman pairwise alignment. Multiple sequence alignment via MUSCLE with identity matrix. |
-| 🔬 | **Variant Analysis** | VCF viewer with ClinVar and gnomAD annotation. Filter by gene, chromosome, or allele. |
+| ↔ | **Alignment** | Needleman-Wunsch and Smith-Waterman pairwise alignment. |
+| 🔬 | **Variant Analysis** | VCF viewer. Filter by gene, chromosome, or allele. |
 | 🧪 | **Protein Analysis** | Molecular weight, isoelectric point, extinction coefficient, GRAVY, instability index, ORF finder. |
 | 🔩 | **Primer Design** | PCR primer pairs with Tm, GC content, and product size constraints. Restriction enzyme site mapping for 24 enzymes, with cut geometry from Biopython's `Bio.Restriction`. |
-| 🗺️ | **Pathway Analysis** | Reactome pathway enrichment, KEGG pathway viewer, STRING protein interaction networks. |
 
 ---
 
@@ -40,9 +39,9 @@ Free and open source. No Python installation required.
 |---|---|---|
 | 🍎 **macOS** | macOS 12+ · Apple Silicon (arm64) | [Download `.dmg`](https://github.com/moonsoup/oligolia/releases/latest/download/Oligolia-mac.dmg) |
 | 🪟 **Windows** | Windows 10/11 · 64-bit | [Download Installer](https://github.com/moonsoup/oligolia/releases/latest/download/Oligolia-Setup.exe) · [Source zip](https://github.com/moonsoup/oligolia/archive/refs/heads/main.zip) |
-| 🐧 **Linux** | Ubuntu 20.04+ · x86_64 | [Download AppImage](https://github.com/moonsoup/oligolia/releases/latest/download/Oligolia-x86_64.AppImage) · [Source zip](https://github.com/moonsoup/oligolia/archive/refs/heads/main.zip) |
+| 🐧 **Linux** | Linux · x86_64 | [Download AppImage](https://github.com/moonsoup/oligolia/releases/latest/download/Oligolia-x86_64.AppImage) · [Source zip](https://github.com/moonsoup/oligolia/archive/refs/heads/main.zip) |
 
-> ⚡ **Already installed?** Use **Help → Check for Updates** — patches are ~11 MB.
+> ⚡ **Already installed?** Use **Help → Check for Updates**.
 
 ---
 

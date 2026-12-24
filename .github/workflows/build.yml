@@ -146,7 +146,7 @@ jobs:
             ### Update (existing users)
 
             Open Oligolia → **Help → Check for Updates** — the app will download
-            the patch automatically (~11 MB instead of the full installer).
+            the patch automatically.
 
             ### Fresh install
 
