@@ -135,7 +135,7 @@ h1 {
 .stats { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .stats-inner {
   max-width: 1200px; margin: 0 auto; padding: 40px 24px;
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 80px;
 }
 .stat { text-align: center; }
 .stat span { display: block; font-size: 2.5rem; font-weight: 700; color: var(--green); line-height: 1.1; }
