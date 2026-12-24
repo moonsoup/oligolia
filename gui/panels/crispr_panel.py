@@ -21,7 +21,7 @@ from ..workers import Worker, worker_busy
 
 CAS_INFO = {
     "SpCas9": "NGG PAM · 20 nt guide · most widely used",
-    "SpCas9-HF1": "NGG PAM · high fidelity · fewer off-targets",
+    "SpCas9-HF1": "NGG PAM",
     "AsCas12a": "TTTV PAM · 23 nt guide · staggered cuts",
     "LwaCas13a": "No PAM · RNA targeting · 22 nt guide",
 }

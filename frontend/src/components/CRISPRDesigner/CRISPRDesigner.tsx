@@ -8,7 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 
 const CAS_TYPES: { value: CasType; label: string; description: string }[] = [
   { value: "SpCas9", label: "SpCas9", description: "Most common — NGG PAM, 20 nt guide" },
-  { value: "SpCas9-HF1", label: "SpCas9-HF1", description: "High-fidelity variant — fewer off-targets" },
+  { value: "SpCas9-HF1", label: "SpCas9-HF1", description: "NGG PAM" },
   { value: "AsCas12a", label: "AsCas12a (Cpf1)", description: "TTTV PAM, 23 nt guide, staggered cuts" },
   { value: "LwaCas13a", label: "LwaCas13a", description: "RNA-targeting, no PAM required" },
 ];
