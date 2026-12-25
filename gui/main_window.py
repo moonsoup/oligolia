@@ -53,7 +53,7 @@ class MainWindow(QMainWindow):
         `QT_QPA_PLATFORM=offscreen`, which hangs an offscreen test run.
         """
         super().__init__()
-        self.setWindowTitle(f"Oligolia {VERSION} — Gene Editing Platform")
+        self.setWindowTitle(f"Oligolia {VERSION} — Sequence Editor and Design Toolkit")
         self.resize(1400, 900)
         self.setMinimumSize(900, 600)
         self._build_menu()

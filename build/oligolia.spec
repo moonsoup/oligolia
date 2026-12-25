@@ -1,6 +1,6 @@
 # -*- mode: python ; coding: utf-8 -*-
 """
-PyInstaller spec for Oligolia — Gene Editing Platform.
+PyInstaller spec for Oligolia — Sequence Editor and Design Toolkit.
 
 Usage (run from project root):
     pyinstaller build/oligolia.spec

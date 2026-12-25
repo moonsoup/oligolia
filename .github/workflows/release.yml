@@ -223,7 +223,7 @@ jobs:
           cat > "dist/$APP/$APP.desktop" <<EOF
           [Desktop Entry]
           Name=Oligolia
-          Comment=Gene Editing and Viewing Platform
+          Comment=Sequence Editor and Design Toolkit
           Exec=Oligolia %f
           Icon=oligolia
           Terminal=false

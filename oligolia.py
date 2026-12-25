@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Oligolia — Standalone gene editing platform.
+Oligolia — Standalone sequence editor and design toolkit.
 
 Usage:
     python oligolia.py              # Launch the GUI

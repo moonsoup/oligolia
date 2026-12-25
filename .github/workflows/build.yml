@@ -141,7 +141,7 @@ jobs:
           body: |
             ## Oligolia ${{ github.ref_name }}
 
-            Gene editing and viewing platform — no installation of Python required.
+            Sequence editor and design toolkit — no installation of Python required.
 
             ### Update (existing users)
 

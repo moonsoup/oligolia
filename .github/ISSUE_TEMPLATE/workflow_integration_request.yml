@@ -45,7 +45,7 @@ body:
       options:
         - label: DB Search (NCBI/Ensembl/UniProt/KEGG lookup)
         - label: CRISPR Design
-        - label: Off-target Check
+        - label: Off-target scan in target
         - label: Primer Design
         - label: Codon Optimization
         - label: Restriction Digest

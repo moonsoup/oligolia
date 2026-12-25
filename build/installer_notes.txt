@@ -1,4 +1,4 @@
-OLIGOLIA - Gene Editing and Viewing Platform
+OLIGOLIA - Sequence Editor and Design Toolkit
 ============================================
 
 This installer will set up Oligolia on your computer.

@@ -7,7 +7,7 @@
 #define MyAppPublisher "Oligolia Project"
 #define MyAppURL "https://github.com/moonsoup/oligolia"
 #define MyAppExeName "Oligolia.exe"
-#define MyAppDescription "Gene Editing and Viewing Platform"
+#define MyAppDescription "Sequence Editor and Design Toolkit"
 
 [Setup]
 AppId={{B3F7A2E1-9C4D-4E8F-A1B2-3C5D6E7F8A9B}

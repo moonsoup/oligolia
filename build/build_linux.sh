@@ -46,7 +46,7 @@ DESKTOP_FILE="dist/${APP_NAME}/${APP_NAME}.desktop"
 cat > "$DESKTOP_FILE" << EOF
 [Desktop Entry]
 Name=Oligolia
-Comment=Gene Editing and Viewing Platform
+Comment=Sequence Editor and Design Toolkit
 Exec=Oligolia %f
 Icon=oligolia
 Terminal=false
@@ -115,7 +115,7 @@ Package: oligolia
 Version: ${VERSION}
 Architecture: ${ARCH}
 Maintainer: Oligolia Project <support@oligolia.app>
-Description: Gene Editing and Viewing Platform
+Description: Sequence Editor and Design Toolkit
  Advanced bioinformatics tool for sequence editing, CRISPR design,
  database search (NCBI, Ensembl, UniProt, KEGG), alignment, and more.
 Depends: libgl1

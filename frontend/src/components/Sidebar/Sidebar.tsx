@@ -43,7 +43,7 @@ export function Sidebar() {
       {/* Logo */}
       <div className="p-4 border-b border-gray-700">
         <h1 className="text-xl font-bold text-green-400">Oligolia</h1>
-        <p className="text-xs text-gray-500 mt-0.5">Gene Editing Platform</p>
+        <p className="text-xs text-gray-500 mt-0.5">Sequence Editor and Design Toolkit</p>
       </div>
 
       {/* Nav */}
