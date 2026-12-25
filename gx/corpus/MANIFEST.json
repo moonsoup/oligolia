@@ -85,27 +85,6 @@
       "retrieved": "2026-09-19"
     },
     {
-      "path": "crispr/crispor-v3.1.py",
-      "sha256": "aaa4d8f362af255f76127e58b5838e8ee199db533b4a228448811cc45b5efa37",
-      "source": "CRISPOR, tag v3.1, fetched once from https://raw.githubusercontent.com/maximilianh/crisporWebsite/v3.1/crispor.py and saved byte-for-byte. Pinned definition of the off-target score this app names: `hitScoreM` (the 20 position-specific mismatch weights of Hsu et al. 2013 Nat Biotechnol, PMID 23873081 -- index 0 is protospacer position 1 at the PAM-distal 5' end, index 19 is position 20 in the PAM-proximal seed, weight 0.583), `calcHitScore` (\"see 'Scores of single hits' on http://crispr.mit.edu/about\", the three-term product score1*score2*score3*100 taken over the ACTUAL positions at which guide and candidate differ) and `calcMitGuideScore` (\"Sguide defined on http://crispr.mit.edu/about\", 100/(100+hitSum)). Also the pinned SpCas9 PAM convention: `pamDesc` line 91, ('NGG','NGG - Streptococcus Pyogenes'), and `DEFAULTPAM = 'NGG'`.",
-      "license": "Both upstream licence texts are pinned beside it.",
-      "retrieved": "2026-09-19"
-    },
-    {
-      "path": "crispr/CRISPOR-v3.1-LICENSE.txt",
-      "sha256": "dfb1615c12f9dbca598734ffacaab4d4968d0c1b7fa64ae9cb7f72a0f8786d24",
-      "source": "https://raw.githubusercontent.com/maximilianh/crisporWebsite/v3.1/LICENSE.txt -- the licence text as it stood at the pinned tag. Included so the terms attached to the two pinned CRISPOR sources travel with them.",
-      "license": "Creative Commons Attribution-NonCommercial 3.0 Unported (this file is the licence text itself).",
-      "retrieved": "2026-09-19"
-    },
-    {
-      "path": "crispr/CRISPOR-master-LICENSE.txt",
-      "sha256": "7fa8299b7e0c9fef4c47985494b73596250ce5b8c949ced7d845f997f1243629",
-      "source": "https://raw.githubusercontent.com/maximilianh/crisporWebsite/master/LICENSE.txt -- the author's current terms, pinned because they contradict the v3.1-tag file above and are the more permissive of the two for exactly the version pinned here.",
-      "license": "Licence text itself; the terms it states for versions after 3.1 (academic-use-only, commercial licence via UCSC) are the reason master was NOT the version pinned.",
-      "retrieved": "2026-09-19"
-    },
-    {
       "path": "biopython-1.85/Bio/Seq.py",
       "sha256": "e96225e95b41df786a60501814ecafab89b74a07ec8eedc388001bdf45e80e3f",
       "source": "Biopython 1.85, installed at /usr/local/lib/python3.11/dist-packages/Bio/Seq.py. The reverse-complement oracle: `Seq.reverse_complement` (line 1718) and the module-level `reverse_complement` (line 3021), used by gx/crispr to map every minus-strand guide index back onto the plus strand without reusing the subject's own `backend/routers/crispr._reverse_complement`.",

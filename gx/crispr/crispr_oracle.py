@@ -13,15 +13,7 @@ Every expected value comes from one of four places, never from the subject:
 * Biopython 1.85 -- ``Bio.Seq.reverse_complement`` and
   ``Bio.SeqUtils.gc_fraction``, pinned at
   ``gx/corpus/biopython-1.85/Bio/Seq.py`` and
-  ``gx/corpus/biopython-1.85/Bio/SeqUtils/__init__.py``;
-* the published off-target scoring definition, pinned at
-  ``gx/corpus/crispr/crispor-v3.1.py`` (Hsu et al. 2013 / MIT).
-
-The scoring table below is re-typed rather than imported -- the pinned
-CRISPOR file is reference bytes under a contested licence (see
-gx/corpus/MANIFEST.json), not a dependency. ``_assert_against_pinned_bytes()``
-runs at import time and fails the whole suite if a re-typed number has drifted
-from the pinned copy, so the transcription cannot silently rot.
+  ``gx/corpus/biopython-1.85/Bio/SeqUtils/__init__.py``.
 """
 
 from __future__ import annotations
@@ -51,12 +43,10 @@ def requirement(rid: str) -> dict:
 # ── the PAM grammar, written from the authority and not from the subject ─────
 #
 # SpCas9 / SpCas9-HF1: protospacer, then NGG on its 3' side.
-#   gx/corpus/crispr/crispor-v3.1.py#('NGG','NGG - Streptococcus Pyogenes')
 #   Cong et al. 2013 (PMID 23287718, PMC3795411): "a 30-base pair (bp) site
 #   (protospacer) in the human EMX1 locus that precedes an NGG trinucleotide,
 #   the requisite protospacer-adjacent motif (PAM)".  CITED, NOT VENDORED --
-#   the PMC copy is text-mining/fair-use only, so the NGG half of this grammar
-#   is byte-pinned via CRISPOR and the paper is the human-readable source.
+#   the PMC copy is text-mining/fair-use only, so the paper is the source.
 #
 # AsCas12a: TTTV on the protospacer's 5' side, 23 nt guide.
 #   Zetsche et al. 2015 (PMID 26422227, PMC4638220): "the PAM for FnCpf1 is
@@ -184,61 +174,6 @@ def site_on(cas: str, seq: str, position: int, strand: str, guide_length: int):
     if cas == "LwaCas13a":
         return plus, minus
     return plus if strand == "+" else minus
-
-
-# ── Hsu et al. 2013 / MIT, re-typed from the pinned CRISPOR copy ─────────────
-# gx/corpus/crispr/crispor-v3.1.py#hitScoreM = [0,0,0.014,...]
-# gx/corpus/crispr/crispor-v3.1.py#def calcHitScore(string1,string2):
-# gx/corpus/crispr/crispor-v3.1.py#def calcMitGuideScore(hitSum):
-
-HIT_SCORE_M = [
-    0, 0, 0.014, 0, 0, 0.395, 0.317, 0, 0.389, 0.079,
-    0.445, 0.508, 0.613, 0.851, 0.732, 0.828, 0.615, 0.804, 0.685, 0.583,
-]
-
-
-def mit_hit_score(guide: str, candidate: str) -> float:
-    """MIT single-hit score in [0, 100], over the ACTUAL mismatch positions.
-
-    Transcribed from ``calcHitScore``. The whole point of the published score is
-    that it is position-dependent: index 19 (protospacer position 20, in the
-    PAM-proximal seed) carries weight 0.583, index 0 (the PAM-distal 5' base)
-    carries 0.
-    """
-    assert len(guide) == len(candidate) == 20, "transcribed for the 20mer case"
-    dists, mm_count, last = [], 0, None
-    score1 = 1.0
-    for pos in range(20):
-        if guide[pos] != candidate[pos]:
-            mm_count += 1
-            if last is not None:
-                dists.append(pos - last)
-            score1 *= 1 - HIT_SCORE_M[pos]
-            last = pos
-    score2 = 1.0 if mm_count < 2 else 1.0 / (((19 - sum(dists) / len(dists)) / 19.0) * 4 + 1)
-    score3 = 1.0 if mm_count == 0 else 1.0 / (mm_count ** 2)
-    return score1 * score2 * score3 * 100
-
-
-def mit_guide_score(hit_sum: float) -> float:
-    """``calcMitGuideScore`` without its final int-rounding: 100/(100+hitSum)*100."""
-    return 100.0 / (100.0 + hit_sum) * 100
-
-
-# ── the re-typed tables must still match the pinned bytes ────────────────────
-
-def _assert_against_pinned_bytes() -> None:
-    main = (CORPUS / "crispr" / "crispor-v3.1.py").read_text()
-
-    pinned_m = eval(main.split("hitScoreM = ")[1].split("]")[0] + "]")
-    assert pinned_m == HIT_SCORE_M, "HIT_SCORE_M drifted from the pinned bytes"
-    for literal in ("def calcHitScore(string1,string2):",
-                    "def calcMitGuideScore(hitSum):",
-                    "('NGG','NGG - Streptococcus Pyogenes')"):
-        assert literal in main, f"anchor missing from pinned bytes: {literal!r}"
-
-
-_assert_against_pinned_bytes()
 
 
 # ── small helpers the tests share ────────────────────────────────────────────

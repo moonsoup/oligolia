@@ -46,10 +46,6 @@
     },
     "sources": [
       {
-        "anchor": "crispr/crispor-v3.1.py#('NGG','NGG - Streptococcus Pyogenes')",
-        "digest": "aaa4d8f362af255f76127e58b5838e8ee199db533b4a228448811cc45b5efa37"
-      },
-      {
         "anchor": "biopython-1.85/Bio/Seq.py#def reverse_complement(sequence, inplace=False):",
         "digest": "e96225e95b41df786a60501814ecafab89b74a07ec8eedc388001bdf45e80e3f"
       },
@@ -127,10 +123,6 @@
     },
     "sources": [
       {
-        "anchor": "crispr/crispor-v3.1.py#('NGG','NGG - Streptococcus Pyogenes')",
-        "digest": "aaa4d8f362af255f76127e58b5838e8ee199db533b4a228448811cc45b5efa37"
-      },
-      {
         "anchor": "biopython-1.85/Bio/Seq.py#def reverse_complement(sequence, inplace=False):",
         "digest": "e96225e95b41df786a60501814ecafab89b74a07ec8eedc388001bdf45e80e3f"
       },
@@ -155,7 +147,7 @@
   },
   {
     "id": "CR-4",
-    "statement": "The PAM re-extracted from the raw input by index obeys the grammar the app itself reports for that Cas type. SpCas9 and SpCas9-HF1: the three bases 3' of the protospacer match N-G-G (byte-pinned: CRISPOR's PAM table). AsCas12a: the four bases 5' of the protospacer match T-T-T-(A|C|G). LwaCas13a: `pam` is the literal \"none\", every returned guide is on the given sense strand, and every window is a candidate. UNVERIFIED IN PART: the primary sources for the 5' placement of the Cas12a PAM (Zetsche 2015, PMID 26422227 — \"the PAM for FnCpf1 is located upstream of the 5' end of the displaced strand of the protospacer and has the sequence 5'-TTN\") and for LwaCas13a having no PFS (Abudayyeh 2017, PMID 28976959 — \"no significant PFS motif for LwaCas13a\") are PMC author manuscripts released for text mining and fair use only, so they are cited and not vendored; their bytes are not pinned. The app's TTTV is also a narrowing of the literature's TTTN, a design convention rather than a claim about what the nuclease cuts, so the app is held to its own TTTV claim and not to TTTN.",
+    "statement": "The PAM re-extracted from the raw input by index obeys the grammar the app itself reports for that Cas type. SpCas9 and SpCas9-HF1: the three bases 3' of the protospacer match N-G-G (Cong 2013, PMID 23287718). AsCas12a: the four bases 5' of the protospacer match T-T-T-(A|C|G). LwaCas13a: `pam` is the literal \"none\", every returned guide is on the given sense strand, and every window is a candidate. UNVERIFIED IN PART: the primary sources for the 5' placement of the Cas12a PAM (Zetsche 2015, PMID 26422227 — \"the PAM for FnCpf1 is located upstream of the 5' end of the displaced strand of the protospacer and has the sequence 5'-TTN\") and for LwaCas13a having no PFS (Abudayyeh 2017, PMID 28976959 — \"no significant PFS motif for LwaCas13a\") are PMC author manuscripts released for text mining and fair use only, so they are cited and not vendored; their bytes are not pinned. The app's TTTV is also a narrowing of the literature's TTTN, a design convention rather than a claim about what the nuclease cuts, so the app is held to its own TTTV claim and not to TTTN.",
     "numeric": false,
     "parameters": {
       "pam_regex": {
@@ -179,10 +171,6 @@
       ]
     },
     "sources": [
-      {
-        "anchor": "crispr/crispor-v3.1.py#('NGG','NGG - Streptococcus Pyogenes')",
-        "digest": "aaa4d8f362af255f76127e58b5838e8ee199db533b4a228448811cc45b5efa37"
-      },
       {
         "anchor": "biopython-1.85/Bio/Seq.py#def reverse_complement(sequence, inplace=False):",
         "digest": "e96225e95b41df786a60501814ecafab89b74a07ec8eedc388001bdf45e80e3f"
@@ -443,10 +431,6 @@
       "note": "AF071878.1 AsCas12a is 62 either way — its origin junction happens to carry no TTTV site, which is why three molecules are pinned and not one"
     },
     "sources": [
-      {
-        "anchor": "crispr/crispor-v3.1.py#('NGG','NGG - Streptococcus Pyogenes')",
-        "digest": "aaa4d8f362af255f76127e58b5838e8ee199db533b4a228448811cc45b5efa37"
-      },
       {
         "anchor": "biopython-1.85/Bio/Seq.py#def reverse_complement(sequence, inplace=False):",
         "digest": "e96225e95b41df786a60501814ecafab89b74a07ec8eedc388001bdf45e80e3f"
