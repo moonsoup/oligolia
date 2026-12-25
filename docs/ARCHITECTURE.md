@@ -23,7 +23,7 @@ from backend.routers.crispr import design_guides
 self._worker = Worker(design_guides, req)
 ```
 
-No socket, no port, no server process, no CORS, no HTTP in the shipped app. The
+No socket, no port, no server process, no CORS, no local HTTP server in the shipped app. The
 FastAPI decorators are still there and the Pydantic models still do the
 validation, but nothing serves them to a client.
 
