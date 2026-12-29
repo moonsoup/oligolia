@@ -40,8 +40,8 @@ function githubUrl(p) {
     : "";
   const short = {
     template: "workflow_integration_request.yml",
-    title: p.title,
-    org: p.org,
+    title: p.title.slice(0, 200),
+    org: p.org.slice(0, 200),
     "system-type": p.system_type,
     priority: p.priority,
   };
@@ -57,7 +57,7 @@ function githubUrl(p) {
   const full = build({ ...short, ...long });
   return full.length <= MAX_URL
     ? { url: full, truncated: false }
-    : { url: build(short), truncated: true };
+    : { url: build({ ...short, constraints: steps }), truncated: true };
 }
 
 form.addEventListener("submit", async (e) => {
@@ -67,7 +67,7 @@ form.addEventListener("submit", async (e) => {
   // Honeypot: real visitors never fill this hidden field in. If it's
   // filled, silently pretend to succeed rather than tipping off a bot.
   const honeypot = document.getElementById("website").value.trim();
-  if (honeypot) {
+  if (useWorker && honeypot) {
     submitted = true;
     showSuccess(null, null);
     return;

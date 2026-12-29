@@ -75,7 +75,8 @@ jobs:
           cd dist/Oligolia.app
           tar -czf "../Oligolia-mac-patch.tar.gz" \
             Contents/MacOS/Oligolia \
-            Contents/Resources/version.py
+            Contents/Resources/version.py \
+            Contents/Resources/licenses
           cp "../Oligolia-mac-patch.tar.gz" "../Oligolia-$VERSION-mac-patch.tar.gz"
 
       - name: Upload artifacts
@@ -306,6 +307,12 @@ jobs:
           fi
           # Write to file to handle multiline
           echo "$NOTES" > /tmp/release_notes.md
+          cat >> /tmp/release_notes.md <<EOF
+
+          **Licence and source.** Oligolia's code is MIT; these builds include PyQt6 and are distributed under GPL v3.
+          Source: [Oligolia $VERSION](https://github.com/moonsoup/oligolia/tree/${{ github.ref_name }}), [PyQt6](https://pypi.org/project/PyQt6/#files), [Qt](https://download.qt.io/official_releases/qt/).
+          Exact versions and their source addresses: \`licenses/SOURCES.txt\` inside the app. [Notices](https://github.com/moonsoup/oligolia/blob/${{ github.ref_name }}/THIRD_PARTY_NOTICES.md).
+          EOF
 
       - name: Create GitHub Release
         env:

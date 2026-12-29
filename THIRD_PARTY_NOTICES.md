@@ -9,6 +9,9 @@ under **GPL version 3**. The full text is `build/licenses/GPL-3.0.txt` here, and
 
 ## Source code
 
+Each installed app lists the exact version of every bundled package, with the
+address of that version's source, in `licenses/SOURCES.txt`.
+
 | Part | Licence | Source |
 |---|---|---|
 | Oligolia | MIT | <https://github.com/moonsoup/oligolia> (each release is a tag) |

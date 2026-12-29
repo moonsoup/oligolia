@@ -36,6 +36,7 @@ PATCH_FILES = [
     "Contents/MacOS/Oligolia",
     "Contents/Resources/version.py",
     "Contents/Info.plist",
+    "Contents/Resources/licenses",
 ]
 
 # Optional: include any changed Resources (not stdlib, not frameworks)
@@ -67,7 +68,7 @@ def make_patch() -> None:
             p = APP_PATH / rel
             if p.exists():
                 tar.add(p, arcname=rel)
-                sz = p.stat().st_size
+                sz = sum(f.stat().st_size for f in p.rglob("*") if f.is_file()) if p.is_dir() else p.stat().st_size
                 total_bytes += sz
                 included.append(p)
                 print(f"  + {rel}  ({sz / 1024 / 1024:.1f} MB)")

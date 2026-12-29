@@ -70,7 +70,14 @@ def test_collected_licences_include_ours_gpl_and_packages(tmp_path: Path) -> Non
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     out = Path(module.collect(str(tmp_path / "licenses")))
-    for name in ("Oligolia-LICENSE.txt", "THIRD_PARTY_NOTICES.md", "GPL-3.0.txt", "packages.txt"):
+    for name in ("Oligolia-LICENSE.txt", "THIRD_PARTY_NOTICES.md", "GPL-3.0.txt", "packages.txt", "SOURCES.txt"):
         assert (out / name).stat().st_size > 0, name
     assert "biopython" in (out / "packages.txt").read_text(encoding="utf-8").lower()
-    assert any((out / "packages").rglob("*LICENSE*"))
+    for package in ("biopython", "httpx"):
+        assert any((out / "packages" / package).iterdir()), package
+    assert "https://pypi.org/project/biopython/" in (out / "SOURCES.txt").read_text(encoding="utf-8")
+
+
+def test_macos_patch_carries_the_licence_folder() -> None:
+    for rel in ("scripts/make_patch.py", ".github/workflows/release.yml"):
+        assert "Contents/Resources/licenses" in (ROOT / rel).read_text(encoding="utf-8"), rel
