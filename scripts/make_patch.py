@@ -36,7 +36,11 @@ PATCH_FILES = [
     "Contents/MacOS/Oligolia",
     "Contents/Resources/version.py",
     "Contents/Info.plist",
-    "Contents/Resources/licenses",
+    # Only the texts that do not depend on which libraries are installed:
+    # a patched app keeps its own SOURCES.txt and packages.txt.
+    "Contents/Resources/licenses/Oligolia-LICENSE.txt",
+    "Contents/Resources/licenses/THIRD_PARTY_NOTICES.md",
+    "Contents/Resources/licenses/GPL-3.0.txt",
 ]
 
 # Optional: include any changed Resources (not stdlib, not frameworks)

@@ -69,7 +69,7 @@ def fetch_ncbi_sequence(gene_id: str, gene_symbol: str) -> dict | None:
     search_url = (
         f"{NCBI_BASE}/esearch.fcgi?db=nucleotide&term={gene_symbol}[Gene+Name]+AND+"
         f"Homo+sapiens[Organism]+AND+mRNA[Filter]+AND+RefSeq[Filter]"
-        f"&retmax=1&retmode=json"
+        f"&retmax=1&retmode=json&tool=oligolia"
     )
     result = get(search_url)
     if not result:
@@ -81,7 +81,7 @@ def fetch_ncbi_sequence(gene_id: str, gene_symbol: str) -> dict | None:
     # Fetch sequence (first 2000 bp for speed)
     fetch_url = (
         f"{NCBI_BASE}/efetch.fcgi?db=nucleotide&id={ids[0]}"
-        f"&rettype=fasta&retmode=text&seq_start=1&seq_stop=2000"
+        f"&rettype=fasta&retmode=text&seq_start=1&seq_stop=2000&tool=oligolia"
     )
     try:
         req = urllib.request.Request(fetch_url)

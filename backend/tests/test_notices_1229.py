@@ -80,4 +80,12 @@ def test_collected_licences_include_ours_gpl_and_packages(tmp_path: Path) -> Non
 
 def test_macos_patch_carries_the_licence_folder() -> None:
     for rel in ("scripts/make_patch.py", ".github/workflows/release.yml"):
-        assert "Contents/Resources/licenses" in (ROOT / rel).read_text(encoding="utf-8"), rel
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        assert "Contents/Resources/licenses/GPL-3.0.txt" in text, rel
+        assert "licenses/SOURCES.txt\"" not in text and "licenses/packages" not in text, rel
+
+
+def test_release_workflow_never_pastes_the_ref_into_shell_text() -> None:
+    lines = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8").splitlines()
+    pasted = [ln for ln in lines if "github.ref_name" in ln and not ln.strip().startswith(("REF_NAME:", "tag_name:", "name:"))]
+    assert pasted == []

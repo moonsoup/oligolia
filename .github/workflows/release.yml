@@ -76,7 +76,9 @@ jobs:
           tar -czf "../Oligolia-mac-patch.tar.gz" \
             Contents/MacOS/Oligolia \
             Contents/Resources/version.py \
-            Contents/Resources/licenses
+            Contents/Resources/licenses/Oligolia-LICENSE.txt \
+            Contents/Resources/licenses/THIRD_PARTY_NOTICES.md \
+            Contents/Resources/licenses/GPL-3.0.txt
           cp "../Oligolia-mac-patch.tar.gz" "../Oligolia-$VERSION-mac-patch.tar.gz"
 
       - name: Upload artifacts
@@ -297,6 +299,8 @@ jobs:
 
       - name: Extract release notes from commit log
         id: notes
+        env:
+          REF_NAME: ${{ github.ref_name }}
         run: |
           VERSION=${{ steps.ver.outputs.version }}
           PREV_TAG=$(git tag --sort=-version:refname | grep -E '^v?[0-9]+\.[0-9]+\.[0-9]+$' | sed -n '2p')
@@ -310,16 +314,17 @@ jobs:
           cat >> /tmp/release_notes.md <<EOF
 
           **Licence and source.** Oligolia's code is MIT; these builds include PyQt6 and are distributed under GPL v3.
-          Source: [Oligolia $VERSION](https://github.com/moonsoup/oligolia/tree/${{ github.ref_name }}), [PyQt6](https://pypi.org/project/PyQt6/#files), [Qt](https://download.qt.io/official_releases/qt/).
-          Exact versions and their source addresses: \`licenses/SOURCES.txt\` inside the app. [Notices](https://github.com/moonsoup/oligolia/blob/${{ github.ref_name }}/THIRD_PARTY_NOTICES.md).
+          Source: [Oligolia $VERSION](https://github.com/moonsoup/oligolia/tree/$REF_NAME), [PyQt6](https://pypi.org/project/PyQt6/#files), [Qt](https://download.qt.io/official_releases/qt/).
+          Exact versions and their source addresses: \`licenses/SOURCES.txt\` inside the app. [Notices](https://github.com/moonsoup/oligolia/blob/$REF_NAME/THIRD_PARTY_NOTICES.md).
           EOF
 
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+          REF_NAME: ${{ github.ref_name }}
         run: |
           VERSION=${{ steps.ver.outputs.version }}
-          TAG=${{ github.ref_name }}
+          TAG="$REF_NAME"
 
           # Delete existing release for this tag if it exists (e.g. from a re-run)
           gh release delete "$TAG" --repo moonsoup/oligolia --yes 2>/dev/null || true

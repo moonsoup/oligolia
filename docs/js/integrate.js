@@ -32,6 +32,17 @@ if (!useWorker) {
   submitBtn.textContent = "Continue on GitHub";
 }
 
+// An edited form must not leave a link behind that still holds the old text.
+function dropReadyLink() {
+  document.getElementById("ready-box").hidden = true;
+  document.getElementById("ready-link").href = "#";
+}
+if (!useWorker) {
+  const formEl = document.getElementById("integrate-form");
+  formEl.addEventListener("input", dropReadyLink);
+  formEl.addEventListener("change", dropReadyLink);
+}
+
 // GitHub prefills issue-form fields by their id. It does not prefill checkboxes
 // reliably, so the chosen steps go in as text under "constraints".
 function githubUrl(p) {
@@ -55,7 +66,7 @@ function githubUrl(p) {
     NEW_ISSUE_URL + "?" +
     new URLSearchParams(Object.entries(fields).filter(([, v]) => v)).toString();
   const full = build({ ...short, ...long });
-  return full.length <= MAX_URL
+  return full.length <= MAX_URL && p.title.length <= 200 && p.org.length <= 200
     ? { url: full, truncated: false }
     : { url: build({ ...short, constraints: steps }), truncated: true };
 }
