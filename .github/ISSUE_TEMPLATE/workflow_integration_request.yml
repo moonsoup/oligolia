@@ -20,7 +20,7 @@ body:
     id: org
     attributes:
       label: Organization / lab name
-      description: Who is this for? (A contact email or GitHub handle is fine if you'd rather not name the org.)
+      description: Who is this for? (A GitHub handle is fine if you'd rather not name the org. This issue is public.)
     validations:
       required: true
 

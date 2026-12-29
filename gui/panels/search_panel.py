@@ -13,6 +13,7 @@ from PyQt6.QtCore import pyqtSignal
 from PyQt6.QtGui import QColor
 
 from backend.services import NCBIClient, EnsemblClient, UniProtClient, KEGGClient
+from backend.services.ncbi import NCBI_NOTICE, NCBI_POLICY_URL
 from backend.models.sequence import Sequence, MoleculeType
 from ..workers import Worker, worker_busy
 from ..table_header import fitted_table
@@ -70,6 +71,14 @@ class SearchPanel(QWidget):
             db_row.addWidget(cb)
         db_row.addStretch()
         layout.addWidget(db_grp)
+
+        self._ncbi_notice = QLabel(
+            f'{NCBI_NOTICE} <a style="color:#4ade80" href="{NCBI_POLICY_URL}">NCBI Disclaimer and Copyright notice</a>'
+        )
+        self._ncbi_notice.setObjectName("subheading")
+        self._ncbi_notice.setWordWrap(True)
+        self._ncbi_notice.setOpenExternalLinks(True)
+        layout.addWidget(self._ncbi_notice)
 
         # Status
         self._status = QLabel("Enter a gene name and click Search.")

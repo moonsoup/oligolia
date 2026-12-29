@@ -13,6 +13,13 @@ DATASETS_BASE = "https://api.ncbi.nlm.nih.gov/datasets/v2"
 # Rate limit: 3 req/s without API key, 10 req/s with key
 _last_request: float = 0.0
 
+#: NCBI asks distributed software to name itself with `tool` (and `email`) on every
+#: request. No address is built in; a caller that has one passes `email=`.
+NCBI_TOOL = "oligolia"
+#: NCBI asks that its Disclaimer and Copyright notice be evident to users.
+NCBI_POLICY_URL = "https://www.ncbi.nlm.nih.gov/home/about/policies/"
+NCBI_NOTICE = "Some data comes from NCBI (National Library of Medicine). NCBI does not endorse Oligolia."
+
 
 def _throttle() -> None:
     global _last_request
@@ -120,7 +127,7 @@ class NCBIClient:
     def __init__(self, api_key: str = "", email: str = "") -> None:
         self.api_key = api_key
         self.email = email
-        self._params: dict[str, str] = {}
+        self._params: dict[str, str] = {"tool": NCBI_TOOL}
         if api_key:
             self._params["api_key"] = api_key
         if email:
@@ -236,8 +243,11 @@ class NCBIClient:
         the full poll budget before raising TimeoutError.
         """
         url = "https://blast.ncbi.nlm.nih.gov/blast/Blast.cgi"
+        # BLAST takes the same self-identification as E-utilities (not the API key).
+        who = {k: v for k, v in self._params.items() if k != "api_key"}
         with httpx.Client(timeout=60) as client:
             r = client.post(url, data={
+                **who,
                 "CMD": "Put",
                 "PROGRAM": program,
                 "DATABASE": database,
@@ -257,7 +267,7 @@ class NCBIClient:
             for _ in range(self.BLAST_MAX_POLLS):
                 time.sleep(self.BLAST_POLL_SECONDS)
                 info = client.get(url, params={
-                    "CMD": "Get", "RID": rid, "FORMAT_OBJECT": "SearchInfo",
+                    **who, "CMD": "Get", "RID": rid, "FORMAT_OBJECT": "SearchInfo",
                 })
                 status = parse_blast_status(info.text)
                 if status == "WAITING":
@@ -270,7 +280,7 @@ class NCBIClient:
                     )
                 # READY
                 result = client.get(url, params={
-                    "CMD": "Get", "RID": rid, "FORMAT_TYPE": "JSON2",
+                    **who, "CMD": "Get", "RID": rid, "FORMAT_TYPE": "JSON2",
                 })
                 result.raise_for_status()
                 return unpack_blast_json2(result.content)

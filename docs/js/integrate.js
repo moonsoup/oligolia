@@ -4,6 +4,9 @@
 // browser never sees a token and never navigates to github.com — the whole
 // flow stays on this page, including the success/error message.
 //
+// While WORKER_URL is still the placeholder, the form opens a prefilled GitHub
+// issue instead, using the workflow_integration_request template.
+//
 // WORKER_URL must point at your deployed Worker (see
 // cloudflare-worker/README.md for setup). Until it's deployed, submissions
 // will fail gracefully to the error box, which links to the plain GitHub
@@ -19,6 +22,43 @@ const successLink = document.getElementById("success-link");
 const successNum = document.getElementById("success-num");
 
 let submitted = false; // guards against double-submit (double-click, Enter+click)
+
+const useWorker = !WORKER_URL.includes("YOUR-SUBDOMAIN");
+const NEW_ISSUE_URL = "https://github.com/moonsoup/oligolia/issues/new";
+const MAX_URL = 7000; // GitHub rejects very long addresses
+
+if (!useWorker) {
+  document.getElementById("github-note").hidden = false;
+  submitBtn.textContent = "Continue on GitHub";
+}
+
+// GitHub prefills issue-form fields by their id. It does not prefill checkboxes
+// reliably, so the chosen steps go in as text under "constraints".
+function githubUrl(p) {
+  const steps = p.steps_needed.length
+    ? "Workflow steps involved: " + p.steps_needed.join("; ")
+    : "";
+  const short = {
+    template: "workflow_integration_request.yml",
+    title: p.title,
+    org: p.org,
+    "system-type": p.system_type,
+    priority: p.priority,
+  };
+  const long = {
+    "input-shape": p.input_shape,
+    "output-shape": p.output_shape,
+    "example-workflow": p.example_workflow,
+    constraints: [p.constraints, steps].filter(Boolean).join("\n\n"),
+  };
+  const build = (fields) =>
+    NEW_ISSUE_URL + "?" +
+    new URLSearchParams(Object.entries(fields).filter(([, v]) => v)).toString();
+  const full = build({ ...short, ...long });
+  return full.length <= MAX_URL
+    ? { url: full, truncated: false }
+    : { url: build(short), truncated: true };
+}
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -53,6 +93,18 @@ form.addEventListener("submit", async (e) => {
     constraints: document.getElementById("constraints").value.trim(),
     priority: document.getElementById("priority").value,
   };
+
+  if (!useWorker) {
+    // The form stays filled in and usable: nothing has been sent yet.
+    const { url, truncated } = githubUrl(payload);
+    document.getElementById("ready-link").href = url;
+    document.getElementById("ready-long").hidden = !truncated;
+    const box = document.getElementById("ready-box");
+    box.hidden = false;
+    window.open(url, "_blank", "noopener");
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
 
   submitBtn.disabled = true;
   submitStatus.textContent = "Submitting…";

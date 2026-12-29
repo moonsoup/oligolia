@@ -110,7 +110,7 @@ def pairwise_align(req: PairwiseRequest) -> PairwiseResult:
 #: GUI can turn it into a link without parsing the sentence back apart.
 _ALIGNER_URLS = {
     "muscle": "https://drive5.com/muscle",
-    "clustalw": "http://www.clustal.org/clustal2",
+    "clustalw": "https://packages.debian.org/stable/clustalw",
 }
 
 #: Display spelling per aligner. Here rather than in the GUI because it belongs to
@@ -124,7 +124,11 @@ _ALIGNER_LABELS = {
 #: Where to get each aligner, so a 503 can tell the user what to do.
 _ALIGNER_HELP = {
     "muscle": f"MUSCLE v5 (`brew install muscle`, or {_ALIGNER_URLS['muscle']})",
-    "clustalw": f"ClustalW (`brew install clustal-w`, or {_ALIGNER_URLS['clustalw']})",
+    "clustalw": (
+        "ClustalW (Linux: `apt install clustalw`, see "
+        f"{_ALIGNER_URLS['clustalw']}; macOS: `brew install brewsci/bio/clustal-w`; "
+        "on Windows use MUSCLE)"
+    ),
 }
 
 

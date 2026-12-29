@@ -24,6 +24,7 @@ from .workers import worker_busy
 from .update_dialog import UpdateDialog
 from backend.formats import write_fasta, write_genbank
 from backend.models.sequence import Sequence
+from backend.services.ncbi import NCBI_NOTICE, NCBI_POLICY_URL
 
 try:
     from version import VERSION
@@ -40,6 +41,9 @@ NO_UPDATE_CHECK_ENV = "OLIGOLIA_NO_UPDATE_CHECK"
 def update_check_disabled_by_env() -> bool:
     """Has the environment opted out of the startup update check? (#84)"""
     return os.environ.get(NO_UPDATE_CHECK_ENV, "").strip().lower() in {"1", "true", "yes", "on"}
+
+
+NOTICES_URL = "https://github.com/moonsoup/oligolia/blob/main/THIRD_PARTY_NOTICES.md"
 
 
 class MainWindow(QMainWindow):
@@ -412,4 +416,9 @@ class MainWindow(QMainWindow):
             "• FASTA, FASTQ, GenBank, EMBL, GFF3/GTF, VCF support</p>"
             f"<p><b>Version:</b> {VERSION}<br>"
             "<b>Backend:</b> Biopython 1.85</p>"
+            f"<p>{NCBI_NOTICE}<br>"
+            f'<a style="color:#4ade80" href="{NCBI_POLICY_URL}">NCBI Disclaimer and Copyright notice</a></p>'
+            "<p>Oligolia's own source code is MIT licensed. The installed app includes "
+            "PyQt6, which is GPL v3, so the packaged app is distributed under GPL v3.<br>"
+            f'<a style="color:#4ade80" href="{NOTICES_URL}">Licences, third-party notices and source</a></p>'
         )

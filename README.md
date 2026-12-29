@@ -74,3 +74,7 @@ Found a bug or have an idea? The tracker is open — all issues are reviewed wee
 ## License
 
 MIT © 2026 Oligolia Project · Built with Biopython, PyQt6, FastAPI
+
+Oligolia's source code is MIT licensed. The installers include PyQt6 (GPL v3), so the packaged app is distributed under GPL v3: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Some data comes from NCBI; NCBI does not endorse Oligolia. See NCBI's [Disclaimer and Copyright notice](https://www.ncbi.nlm.nih.gov/home/about/policies/).

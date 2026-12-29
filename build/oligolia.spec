@@ -8,6 +8,7 @@ Usage (run from project root):
 
 import sys
 import os
+import tempfile
 from pathlib import Path
 
 project_root = str(Path(SPECPATH).parent)
@@ -91,6 +92,12 @@ datas = [
     # Bundled reference library of common vector parts (issue #42)
     (os.path.join(project_root, "backend", "data"), "backend/data"),
 ]
+
+# Licence texts and third-party notices travel inside every installer.
+sys.path.insert(0, SPECPATH)
+import collect_licenses  # noqa: E402
+
+datas.append((collect_licenses.collect(tempfile.mkdtemp()), "licenses"))
 
 # ── Analysis ──────────────────────────────────────────────────────────────────
 

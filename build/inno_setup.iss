@@ -32,7 +32,7 @@ ArchitecturesAllowed=x64
 ArchitecturesInstallIn64BitMode=x64
 
 ; Welcome / License pages
-LicenseFile=LICENSE
+LicenseFile=build\installer_license.txt
 InfoBeforeFile=build\installer_notes.txt
 
 [Languages]
